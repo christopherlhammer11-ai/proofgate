@@ -1,5 +1,6 @@
 {
   "$schema": "../proofgate.schema.json",
+  "schemaVersion": 1,
   "project": "Acme Intake 1.4.0",
   "claims": [
     {

@@ -1,15 +1,18 @@
 {
-  "name": "proofgate",
-  "version": "0.1.0",
-  "description": "A zero-dependency evidence gate for auditable claims.",
+  "name": "@christopherlhammer11-ai/proofgate",
+  "version": "0.2.0",
+  "description": "A zero-dependency evidence gate for auditable claims, provenance, and CI enforcement.",
   "type": "module",
   "bin": {
     "proofgate": "src/cli.js"
   },
   "scripts": {
-    "audit:example": "node src/cli.js audit examples/manifest.json --out examples/output",
+    "demo": "node src/cli.js audit examples/passing-manifest.json --out examples/output/demo",
+    "demo:gate": "node src/cli.js audit examples/manifest.json --out examples/output/gate",
+    "audit:example": "npm run demo",
     "check": "node --check src/*.js && node --test",
-    "test": "node --test"
+    "test": "node --test",
+    "test:coverage": "node --test --experimental-test-coverage"
   },
   "engines": {
     "node": ">=20"
@@ -21,5 +24,32 @@
     "provenance",
     "cli"
   ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/christopherlhammer11-ai/proofgate.git"
+  },
+  "homepage": "https://github.com/christopherlhammer11-ai/proofgate#readme",
+  "bugs": {
+    "url": "https://github.com/christopherlhammer11-ai/proofgate/issues"
+  },
+  "files": [
+    "src/",
+    "examples/manifest.json",
+    "examples/passing-manifest.json",
+    "examples/evidence/",
+    "examples/case-study/manifest.json",
+    "examples/case-study/example-report.md",
+    "examples/case-study/evidence/",
+    "proofgate.schema.json",
+    "CHANGELOG.md",
+    "SECURITY.md"
+  ],
+  "exports": {
+    ".": "./src/audit.js",
+    "./report": "./src/report.js"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "license": "MIT"
 }

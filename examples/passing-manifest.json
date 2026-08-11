@@ -1,0 +1,31 @@
+{
+  "$schema": "../proofgate.schema.json",
+  "schemaVersion": 1,
+  "project": "Acme Intake 1.4.0 demo",
+  "claims": [
+    {
+      "id": "structured-errors",
+      "statement": "The intake API returns structured validation errors.",
+      "mode": "verify",
+      "evidence": [
+        {
+          "path": "evidence/release-notes.txt",
+          "requireAll": ["intake API", "structured validation errors"],
+          "note": "Release note explicitly states the behavior."
+        }
+      ]
+    },
+    {
+      "id": "test-count",
+      "statement": "The release notes report 42 passing tests.",
+      "mode": "attribution",
+      "evidence": [
+        {
+          "path": "evidence/release-notes.txt",
+          "requireAll": ["42 passing tests"],
+          "note": "This remains attributed because ProofGate did not execute the test suite."
+        }
+      ]
+    }
+  ]
+}

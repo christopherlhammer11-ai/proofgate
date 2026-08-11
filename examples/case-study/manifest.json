@@ -1,0 +1,43 @@
+{
+  "$schema": "../../proofgate.schema.json",
+  "schemaVersion": 1,
+  "project": "Sanitized AI vendor readiness review",
+  "claims": [
+    {
+      "id": "automated-tests",
+      "statement": "The recorded automated test run passed 42 tests with no failures.",
+      "mode": "verify",
+      "evidence": [
+        {
+          "path": "evidence/test-run.txt",
+          "requireAll": ["Result: PASS", "42 passed", "0 failed"]
+        }
+      ]
+    },
+    {
+      "id": "ready-for-review",
+      "statement": "The release is likely ready for a human security review.",
+      "mode": "inference",
+      "evidence": [
+        {
+          "path": "evidence/test-run.txt",
+          "requireAll": ["Result: PASS", "0 failed"],
+          "note": "Passing tests support this inference but do not prove deployment readiness."
+        }
+      ]
+    },
+    {
+      "id": "production-approved",
+      "statement": "The release is approved for production deployment.",
+      "mode": "verify",
+      "evidence": [
+        {
+          "path": "evidence/approval-record.txt",
+          "requireAll": ["Production deployment is approved", "approval ID"],
+          "forbidAny": ["not approved", "pending security review", "No change-control approval ID"],
+          "note": "The gate should fail because the approval record explicitly contradicts the claim."
+        }
+      ]
+    }
+  ]
+}
