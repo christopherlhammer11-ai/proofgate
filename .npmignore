@@ -1,0 +1,6 @@
+.github/
+coverage/
+examples/output/
+test/
+*.log
+.DS_Store

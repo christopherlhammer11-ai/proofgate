@@ -1,0 +1,25 @@
+{
+  "name": "proofgate",
+  "version": "0.1.0",
+  "description": "A zero-dependency evidence gate for auditable claims.",
+  "type": "module",
+  "bin": {
+    "proofgate": "src/cli.js"
+  },
+  "scripts": {
+    "audit:example": "node src/cli.js audit examples/manifest.json --out examples/output",
+    "check": "node --check src/*.js && node --test",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "audit",
+    "evidence",
+    "ai-safety",
+    "provenance",
+    "cli"
+  ],
+  "license": "MIT"
+}
