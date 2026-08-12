@@ -1,0 +1,5 @@
+AI Vendor Intake release review
+
+Deployment status: pending security review.
+Production deployment is not approved.
+No change-control approval ID has been issued.

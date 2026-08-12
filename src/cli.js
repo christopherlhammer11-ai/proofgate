@@ -1,13 +1,15 @@
 #!/usr/bin/env node
+import { realpathSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
-import { auditManifest, ManifestError } from "./audit.js";
+import { fileURLToPath } from "node:url";
+import { auditManifest, DEFAULT_MAX_BYTES, ManifestError } from "./audit.js";
 import { renderMarkdown } from "./report.js";
 
 const HELP = `ProofGate — evidence before assertion
 
 Usage:
-  proofgate audit <manifest.json> [--out <directory>] [--allow-unverified]
+  proofgate audit <manifest.json> [--out <directory>] [--max-bytes <number>] [--allow-unverified]
   proofgate help
 
 Exit codes:
@@ -21,6 +23,7 @@ function parseArgs(argv) {
   if (command !== "audit" || !manifestPath) throw new ManifestError("expected: proofgate audit <manifest.json>");
 
   let outDir = "proofgate-output";
+  let maxBytes = DEFAULT_MAX_BYTES;
   let allowUnverified = false;
   for (let index = 0; index < rest.length; index += 1) {
     if (rest[index] === "--allow-unverified") {
@@ -28,11 +31,17 @@ function parseArgs(argv) {
     } else if (rest[index] === "--out" && rest[index + 1]) {
       outDir = rest[index + 1];
       index += 1;
+    } else if (rest[index] === "--max-bytes" && rest[index + 1]) {
+      maxBytes = Number(rest[index + 1]);
+      if (!Number.isSafeInteger(maxBytes) || maxBytes <= 0) {
+        throw new ManifestError("--max-bytes must be a positive integer");
+      }
+      index += 1;
     } else {
       throw new ManifestError(`unknown option: ${rest[index]}`);
     }
   }
-  return { command, manifestPath, outDir, allowUnverified };
+  return { command, manifestPath, outDir, maxBytes, allowUnverified };
 }
 
 export async function main(argv = process.argv.slice(2)) {
@@ -43,7 +52,7 @@ export async function main(argv = process.argv.slice(2)) {
       return 0;
     }
 
-    const result = await auditManifest(args.manifestPath);
+    const result = await auditManifest(args.manifestPath, { maxBytes: args.maxBytes });
     const outDir = resolve(args.outDir);
     await mkdir(outDir, { recursive: true });
     await Promise.all([
@@ -62,6 +71,15 @@ export async function main(argv = process.argv.slice(2)) {
   }
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+function isDirectExecution() {
+  if (!process.argv[1]) return false;
+  try {
+    return realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url));
+  } catch {
+    return false;
+  }
+}
+
+if (isDirectExecution()) {
   process.exitCode = await main();
 }
