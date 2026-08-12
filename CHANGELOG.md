@@ -2,6 +2,7 @@
 
 ## 0.2.0
 
+- Publish under the verified npm scope `@craigai/proofgate`.
 - Reject blank checks, unknown fields, invalid notes, and unsupported schema versions.
 - Confine evidence paths and symlinks to the manifest directory.
 - Stream evidence hashing and text matching with a configurable size limit.

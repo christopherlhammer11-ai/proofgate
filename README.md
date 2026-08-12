@@ -37,6 +37,13 @@ npm run check
 npm run demo
 ```
 
+Or install the CLI from npm:
+
+```bash
+npm install --global @craigai/proofgate
+proofgate --help
+```
+
 The primary demo succeeds and writes reports to `examples/output/demo`:
 
 ```text
@@ -153,7 +160,7 @@ npm run test:coverage
 
 The test suite uses Node's built-in runner and temporary fixtures. CI exercises supported Node.js versions 20, 22, and 24. The project has no runtime or development dependencies.
 
-Package metadata is prepared for `@christopherlhammer11-ai/proofgate`. It has not been published to npm, and ownership of that npm scope still needs to be confirmed.
+The public npm package is [`@craigai/proofgate`](https://www.npmjs.com/package/@craigai/proofgate).
 
 ## Roadmap
 

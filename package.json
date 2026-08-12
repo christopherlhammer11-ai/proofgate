@@ -1,5 +1,5 @@
 {
-  "name": "@christopherlhammer11-ai/proofgate",
+  "name": "@craigai/proofgate",
   "version": "0.2.0",
   "description": "A zero-dependency evidence gate for auditable claims, provenance, and CI enforcement.",
   "type": "module",
